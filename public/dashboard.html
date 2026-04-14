@@ -1,0 +1,188 @@
+<!-- Authority Monitoring Dashboard -->
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Reported Issues Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "card-dark": "#192633",
+                        "border-dark": "#233648",
+                        "text-muted": "#92adc9",
+                        "danger": "#ef4444",
+                        "success": "#22c55e",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header / Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-border-dark px-4 py-3">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<button class="p-2 -ml-2 text-primary">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">My Reported Issues</h1>
+<button class="p-2 -mr-2 text-primary">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full pb-24">
+<!-- Search & Filters -->
+<div class="px-4 pt-4 pb-2 space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-xl">search</span>
+<input class="w-full bg-slate-200 dark:bg-card-dark border-none rounded-xl py-3 pl-11 pr-4 text-sm focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-text-muted" placeholder="Search by ticket ID or keyword" type="text"/>
+</div>
+<!-- Segmented Control -->
+<div class="flex p-1 bg-slate-200 dark:bg-card-dark rounded-xl">
+<button class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-primary text-slate-900 dark:text-white shadow-sm">All</button>
+<button class="flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-text-muted">Active</button>
+<button class="flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-text-muted">Resolved</button>
+<button class="flex-1 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-text-muted">Escalated</button>
+</div>
+</div>
+<!-- Issue List -->
+<div class="px-4 space-y-4 mt-2">
+<!-- Escalated Ticket Card -->
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm">
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted">Ticket #UI-2940</span>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-danger/10 text-danger border border-danger/20">
+<span class="material-symbols-outlined text-sm fill-1">flag</span>
+<span class="text-[10px] font-bold uppercase">High Priority</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mb-1">Leaking pipe in Dorm B (Room 302)</h3>
+<p class="text-xs text-text-muted mb-4">Reported 3 days ago • Shared Kitchen Area</p>
+<div class="relative w-full aspect-video rounded-lg overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTVDiM83VHBvzl5jC_G54B_SQ7fIhpm0Z-KNaekr3L5PYPvzgDrNZt6XANciofRl75yHT1gIedXUeIKbVynYmgrsq8bWE6JZjbPcMG9XjPYxVUoLYEhlstezJTaOkH4uq_RUUiZ72Z5s6QqDZYRvHUAOcQa5moTuCtCd77ZFzo_tNK-K9RRYTUc2kF6xAZkcO9P3IxTF0Yu0i993dP1COteNwOXIGUxE87rjt1dXA8sLK4k6UB1wb5YwkALv2tJCvWc4Fk4ANF6R4t')"></div>
+<div class="absolute top-2 left-2 bg-danger/90 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Escalated</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 rounded-lg p-3 border border-primary/10 mb-4">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-lg">account_balance</span>
+<div>
+<p class="text-[11px] font-semibold text-primary uppercase leading-none mb-1">Current Authority</p>
+<p class="text-sm font-medium">Facilities Manager - John Henderson</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full border-2 border-white dark:border-card-dark bg-slate-300 flex items-center justify-center overflow-hidden">
+<img alt="Manager" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXQ_7RpS2scw5SqSGhEfrov0pmSpAqOkTxJbLKh-ot_Vi1VKJ0apkTY5plZFEqKdg9FrxHgMsYJzik_DBGBj9t-mxYb-dIi74iYB1yR-87Z76vNIG-xC154BymczWg03U-LeNNGixakvvidrk1CHQ2FiN5xj0b0j9wbhAkEmzHLBkAdSypjtWaUQGNE92srE27XClXOtKx6eIE1JHOrRMyGWcld-DdtBQAWuS4ZgJKVkKLZi3q35ZbW1QkQZRy5GElvEZCX6NsxTjD"/>
+</div>
+<div class="w-7 h-7 rounded-full border-2 border-white dark:border-card-dark bg-primary text-white flex items-center justify-center text-[10px] font-bold">
+                                +2
+                            </div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Active Ticket Card -->
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm">
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted">Ticket #UI-3012</span>
+<div class="px-2 py-0.5 rounded-full bg-warning/10 text-warning border border-warning/20">
+<span class="text-[10px] font-bold uppercase">Active</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mb-1">Wi-Fi Connectivity Issues</h3>
+<p class="text-xs text-text-muted mb-4">Reported 4 hours ago • Main Library 2nd Floor</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-text-muted">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span class="text-xs font-medium">2 Updates</span>
+</div>
+<button class="text-primary px-3 py-2 rounded-lg text-sm font-semibold hover:bg-primary/10 transition-colors">
+                            Manage
+                        </button>
+</div>
+</div>
+</div>
+<!-- Resolved Ticket Card -->
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm opacity-80">
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted">Ticket #UI-2811</span>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 text-success border border-success/20">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-[10px] font-bold uppercase">Resolved</span>
+</div>
+</div>
+<h3 class="text-base font-bold leading-tight mb-1">Broken Study Desk</h3>
+<p class="text-xs text-text-muted mb-0">Resolved yesterday • Science Building</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-background-dark/80 ios-blur border-t border-slate-200 dark:border-border-dark pb-safe">
+<div class="flex justify-around items-center max-w-md mx-auto h-16 px-4">
+<a class="flex flex-col items-center gap-1 text-text-muted" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">assignment</span>
+<span class="text-[10px] font-bold">My Reports</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-[10px] font-medium">Alerts</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button (Mobile Style) -->
+<div class="fixed bottom-20 right-4 max-w-md mx-auto pointer-events-none">
+<button class="pointer-events-auto w-14 h-14 bg-primary text-white rounded-full shadow-lg shadow-primary/30 flex items-center justify-center transform active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</body>
+</html>

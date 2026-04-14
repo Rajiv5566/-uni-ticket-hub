@@ -1,0 +1,263 @@
+<!-- Escalation Alerts & Notifications -->
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ticket Detail View</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <!-- Main Container (Mobile Viewport) -->
+    <div
+        class="relative flex h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl">
+        <!-- Header / Navigation Bar -->
+        <header
+            class="flex items-center px-4 py-4 border-b border-slate-200 dark:border-slate-800 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+            <button class="p-2 -ml-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+            </button>
+            <div class="flex-1 text-center">
+                <h1 class="text-lg font-bold tracking-tight">Ticket #TKT-204</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Plumbing Issue • Room 302</p>
+            </div>
+            <button class="p-2 -mr-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined text-2xl">call</span>
+            </button>
+        </header>
+        <!-- Scrollable Content -->
+        <main class="flex-1 overflow-y-auto pb-24">
+            <!-- Status Card -->
+            <section class="p-4">
+                <div
+                    class="bg-white dark:bg-slate-900/50 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span
+                                class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                                In Progress
+                            </span>
+                            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Assigned to Maintenance Team B
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-primary">60%</p>
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Completion</p>
+                        </div>
+                    </div>
+                    <!-- Progress Stepper -->
+                    <div class="relative flex justify-between items-center px-2">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 dark:bg-slate-800 -z-0">
+                            <div class="h-full bg-primary" style="width: 66%"></div>
+                        </div>
+                        <div class="z-10 flex flex-col items-center gap-1">
+                            <div
+                                class="w-4 h-4 rounded-full bg-primary border-4 border-background-light dark:border-background-dark">
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500">Reported</span>
+                        </div>
+                        <div class="z-10 flex flex-col items-center gap-1">
+                            <div
+                                class="w-4 h-4 rounded-full bg-primary border-4 border-background-light dark:border-background-dark">
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500">Assigned</span>
+                        </div>
+                        <div class="z-10 flex flex-col items-center gap-1">
+                            <div
+                                class="w-4 h-4 rounded-full bg-primary border-4 border-background-light dark:border-background-dark">
+                            </div>
+                            <span class="text-[10px] font-bold text-primary">Repairing</span>
+                        </div>
+                        <div class="z-10 flex flex-col items-center gap-1">
+                            <div
+                                class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-800 border-4 border-background-light dark:border-background-dark">
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">Resolved</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Issue Description -->
+            <section class="px-4 py-2">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3 px-1">Issue Description</h3>
+                <div class="bg-white dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+                    <p class="text-base leading-relaxed">
+                        The tap in room 302 is leaking constantly since morning, causing water to pool on the floor.
+                        It's making a loud dripping sound that is disturbing my study time.
+                    </p>
+                    <p class="mt-3 text-xs text-slate-500 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">schedule</span>
+                        Reported on Oct 24, 09:15 AM
+                    </p>
+                </div>
+            </section>
+            <!-- Evidence Gallery -->
+            <section class="py-4">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3 px-5">Uploaded Media</h3>
+                <div class="flex gap-3 overflow-x-auto px-5 pb-2">
+                    <div
+                        class="flex-shrink-0 w-32 h-32 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+                        <img class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBetibeZhQgd5ydrgx7uZdzVD-1fJAEhBcF4wrLwtFoLaYP3vVG7s-rc3QmLMUsizJ_qtsyAReRlvsJXEROJ6JdcIE0CMyOIZ7VeIDOIYiMgt95qL3OVt_XtDsrqVMOL0IhiCIU_Hsv_32zpR9BrMHS66Jpvi7K7hvn3QoZgdEUa9rKvw7VPuqGV79A0n1r_66GGA8ily8PFTlJ6sbA2cedV_8NidfNH3TBONjPPceQmszWVY8CM0IWGJOm_y1EeriuppZOVM4JGIy-" />
+                    </div>
+                    <div
+                        class="flex-shrink-0 w-32 h-32 rounded-lg bg-slate-200 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+                        <img class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcWoG774vFBFEqKtSfUIFFHLhrM7iqDdcY2iOodAv7Mo7cAqDx1L7OUr1Uahy8fJNdWagcorBkpCw6-hFsuhhXuVCBIAKGCXhUneG2aPsS63ieY59O_Uw8NWo6gjwLwAsgMHc0RcS9lPVYd2iDQQAQ6lU-kc6SRjWhU0n6_UOgFzc2927zBvyP6u6gGtpDSmQLc1MVs2C4Vuq7NuZseWcDfO31EcqTJSM1mO0ko48acXiRNE1UKzxBssKSwFSaLszPApPXEEMN9QKV" />
+                    </div>
+                    <div
+                        class="flex-shrink-0 w-32 h-32 rounded-lg bg-slate-200 dark:bg-slate-800 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700">
+                        <span class="material-symbols-outlined text-slate-400">add_a_photo</span>
+                        <span class="text-[10px] font-bold text-slate-400 mt-1 uppercase">Add More</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Timeline / Updates -->
+            <section class="px-4 py-4">
+                <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-6 px-1">Activity Timeline</h3>
+                <div
+                    class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-z-10 before:h-full before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+                    <!-- Update Item 1 -->
+                    <div class="relative flex gap-4">
+                        <div
+                            class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary border border-primary/30 ring-4 ring-background-light dark:ring-background-dark">
+                            <span class="material-symbols-outlined active-icon">handyman</span>
+                        </div>
+                        <div
+                            class="flex flex-col bg-white dark:bg-slate-900/50 p-3 rounded-lg border border-slate-200 dark:border-slate-800 flex-1">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-bold">Maintenance Team B</span>
+                                <span class="text-[10px] text-slate-400">11:45 AM</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Technician Rajesh has arrived at the
+                                location. Inspection in progress.</p>
+                        </div>
+                    </div>
+                    <!-- Update Item 2 -->
+                    <div class="relative flex gap-4">
+                        <div
+                            class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700 ring-4 ring-background-light dark:ring-background-dark">
+                            <span class="material-symbols-outlined">assignment_ind</span>
+                        </div>
+                        <div
+                            class="flex flex-col bg-white dark:bg-slate-900/50 p-3 rounded-lg border border-slate-200 dark:border-slate-800 flex-1">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-bold">System Update</span>
+                                <span class="text-[10px] text-slate-400">10:30 AM</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Ticket assigned to Plumbing
+                                Department. Priority: Medium.</p>
+                        </div>
+                    </div>
+                    <!-- Update Item 3 -->
+                    <div class="relative flex gap-4">
+                        <div
+                            class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700 ring-4 ring-background-light dark:ring-background-dark">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div
+                            class="flex flex-col bg-white dark:bg-slate-900/50 p-3 rounded-lg border border-slate-200 dark:border-slate-800 flex-1 opacity-60">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-bold">Student (You)</span>
+                                <span class="text-[10px] text-slate-400">09:15 AM</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Ticket submitted successfully.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Fixed Bottom Interaction Area -->
+        <div
+            class="absolute bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 p-4 pb-8">
+            <div class="flex gap-3">
+                <div class="relative flex-1">
+                    <input
+                        class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-full py-3 px-5 text-sm focus:ring-2 focus:ring-primary transition-all"
+                        placeholder="Type a message..." type="text" />
+                    <button
+                        class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white p-1.5 rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">send</span>
+                    </button>
+                </div>
+                <button
+                    class="flex items-center justify-center w-12 h-12 rounded-full border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                    <span class="material-symbols-outlined">attach_file</span>
+                </button>
+            </div>
+        </div>
+        <!-- Bottom Tab Bar (Overlay) -->
+        <nav class="hidden"> <!-- Hidden for this specific Detail View as per standard iOS patterns -->
+            <div class="flex gap-2 border-t border-slate-800 bg-background-dark px-4 pb-6 pt-2">
+                <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+                    <div class="flex h-8 items-center justify-center">
+                        <span class="material-symbols-outlined">home</span>
+                    </div>
+                    <p class="text-[10px] font-medium leading-normal">Home</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+                    <div class="flex h-8 items-center justify-center">
+                        <span class="material-symbols-outlined active-icon">confirmation_number</span>
+                    </div>
+                    <p class="text-[10px] font-medium leading-normal">Tickets</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+                    <div class="flex h-8 items-center justify-center">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+                    <p class="text-[10px] font-medium leading-normal">Alerts</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+                    <div class="flex h-8 items-center justify-center">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <p class="text-[10px] font-medium leading-normal">Profile</p>
+                </a>
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>
